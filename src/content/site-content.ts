@@ -60,6 +60,21 @@ export const home = {
     { no: "04", title: "Show", text: "We run the day so you can enjoy it, then send a full debrief within a week.", color: "ink" as BrandColor },
   ],
   processIntro: "One producer from first call to final bow, and a crew that has done it 860 times before.",
+  // Section copy taken from reference/Main.dc.html.
+  heroHeadline: { line1: "We make", line2: "rooms", accent: "roar." },
+  heroCtas: { primary: { label: "Plan an event", href: "/contact" }, secondary: { label: "See our work", href: "/work" } },
+  statementKicker: "What we do",
+  recent: {
+    heading: "Recent",
+    accent: "noise",
+    all: { label: "All 48 projects", href: "/work" },
+    featured: { slug: "nordlys-summit-2026", caption: "Nordlys Summit keynote", label: "Lisbon · Corporate", text: "A two-day product summit for 2,400 people in a converted power station." },
+    tiles: [
+      { slug: "saltwater-festival", caption: "Saltwater main stage at dusk", label: "Comporta · Festival" },
+      { slug: "amara-and-theo", caption: "Long-table dinner in the vines", label: "Douro Valley · Wedding" },
+    ],
+  },
+  processHeading: { text: "How a Heyday", accent: "happens" },
   quote: { text: "Our CEO called it the best two days in the company’s history. Our CFO called it under budget. Nobody has ever made them agree before.", name: "Ingrid Solberg", role: "VP Brand, Nordlys Audio", initials: "IS" },
 };
 

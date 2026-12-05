@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Nav } from "@/components/layout/Nav";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
@@ -38,7 +40,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${bricolage.variable} ${instrumentSans.variable} ${instrumentSerif.variable}`}
     >
       <body className="bg-paper text-ink font-sans antialiased">
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <Nav />
+          {/* Made inert while the mobile menu is open. */}
+          <div id="page">
+            {children}
+            <Footer />
+          </div>
+        </SmoothScroll>
       </body>
     </html>
   );

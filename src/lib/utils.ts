@@ -26,3 +26,6 @@ export const textColor: Record<BrandColor, string> = {
 
 /** CSS custom property value for a brand colour, for `--c` on photo placeholders. */
 export const cssColor = (color: BrandColor) => `var(--color-${color})`;
+
+/** Whether a nav href matches the current path (section pages stay active on their children). */
+export const isActivePath = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);

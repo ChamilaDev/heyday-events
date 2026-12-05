@@ -15,7 +15,7 @@ type RevealProps = {
   className?: string;
   /** Seconds before the reveal starts once in view. */
   delay?: number;
-  as?: "div" | "section" | "ul" | "li" | "p" | "article";
+  as?: "div" | "section" | "ul" | "ol" | "li" | "p" | "article";
 };
 
 /** Fades and rises its children 40px when 25% of it scrolls into view (once). Static under reduced motion. */

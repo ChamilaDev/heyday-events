@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "ink" | "tomato" | "paper" | "outline";
-export type ButtonSize = "md" | "lg";
+export type ButtonSize = "sm" | "md" | "lg";
 
 type CommonProps = {
   variant?: ButtonVariant;
@@ -26,6 +26,7 @@ const variants: Record<ButtonVariant, { button: string; badge: string }> = {
 };
 
 const sizes: Record<ButtonSize, { button: string; withBadge: string; noBadge: string; badge: string; icon: number }> = {
+  sm: { button: "h-12 text-[15px]", withBadge: "pl-[22px] pr-2", noBadge: "px-[22px]", badge: "size-8", icon: 14 },
   md: { button: "h-[52px] md:h-14 text-base", withBadge: "pl-[26px] pr-2.5", noBadge: "px-[26px]", badge: "size-[38px]", icon: 16 },
   lg: { button: "h-14 md:h-16 text-lg", withBadge: "pl-8 pr-2.5", noBadge: "px-8", badge: "size-11", icon: 18 },
 };
