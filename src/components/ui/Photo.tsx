@@ -1,0 +1,110 @@
+"use client";
+
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { motion, type Variants } from "motion/react";
+import type { BrandColor } from "@/content/site-content";
+import { easeOutExpo, viewportOnce } from "@/lib/motion";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+import { cn, cssColor } from "@/lib/utils";
+
+export type PhotoRounded = "card" | "panel" | "band" | "pill" | "none";
+
+type PhotoProps = {
+  color?: BrandColor;
+  /** Which shot belongs here. Shown on the placeholder chip; used as alt text when `alt` is missing. */
+  caption: string;
+  /** CSS aspect ratio such as "4/3" or "16/9". Use `height` instead for fixed-height frames. */
+  aspect?: string;
+  height?: number | string;
+  rounded?: PhotoRounded;
+  /** Real image. When set, renders next/image (object-cover) in the same frame. */
+  src?: string;
+  alt?: string;
+  sizes?: string;
+  priority?: boolean;
+  /** Clip-path wipe upward + scale settle when scrolled into view. */
+  reveal?: boolean;
+  className?: string;
+};
+
+const radius: Record<PhotoRounded, { className: string; clip: string }> = {
+  card: { className: "rounded-card", clip: "28px" },
+  panel: { className: "rounded-panel", clip: "36px" },
+  band: { className: "rounded-band", clip: "48px" },
+  pill: { className: "rounded-full", clip: "999px" },
+  none: { className: "rounded-none", clip: "0px" },
+};
+
+const wipe = (round: string): Variants => ({
+  hidden: { clipPath: `inset(100% 0% 0% 0% round ${round})` },
+  show: { clipPath: `inset(0% 0% 0% 0% round ${round})`, transition: { duration: 1.2, ease: easeOutExpo } },
+});
+
+const settle: Variants = {
+  hidden: { scale: 1.08 },
+  show: { scale: 1, transition: { duration: 1.2, ease: easeOutExpo } },
+};
+
+/**
+ * Photo frame. Without `src` it is a brand-colour placeholder (diagonal stripes + grain) with a caption chip;
+ * with `src` the same frame holds a next/image, so swapping in real photography changes no layout.
+ */
+export function Photo({
+  color = "cobalt",
+  caption,
+  aspect,
+  height,
+  rounded = "card",
+  src,
+  alt,
+  sizes = "(max-width: 768px) 100vw, 50vw",
+  priority,
+  reveal = true,
+  className,
+}: PhotoProps) {
+  const reduced = usePrefersReducedMotion();
+  const r = radius[rounded];
+  const animated = reveal && !reduced;
+
+  const frameStyle = {
+    aspectRatio: height === undefined ? (aspect ?? "4/3") : undefined,
+    height,
+    "--c": cssColor(color),
+  } as CSSProperties;
+
+  const inner = src ? (
+    <Image src={src} alt={alt ?? caption} fill sizes={sizes} priority={priority} className="object-cover" />
+  ) : (
+    <>
+      <span className="photo-ph photo-grain absolute inset-0" role="img" aria-label={alt ?? `Placeholder: ${caption}`} />
+      <span className="absolute bottom-4 left-4 right-4 flex" aria-hidden="true">
+        <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-ink/82 px-3.5 py-2 text-[12.5px] font-semibold leading-tight tracking-[0.02em] text-white">
+          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sun" />
+          <span className="truncate">Photo · {caption}</span>
+        </span>
+      </span>
+    </>
+  );
+
+  const frameClass = cn("relative block w-full overflow-hidden", r.className, className);
+
+  if (!animated) {
+    return (
+      <span className={frameClass} style={frameStyle}>
+        {inner}
+      </span>
+    );
+  }
+
+  return (
+    // The in-view trigger sits on the unclipped frame: a fully clipped element never reports as visible.
+    <motion.span className={frameClass} style={frameStyle} initial="hidden" whileInView="show" viewport={viewportOnce}>
+      <motion.span className="absolute inset-0 block" variants={wipe(r.clip)}>
+        <motion.span className="absolute inset-0 block" variants={settle}>
+          {inner}
+        </motion.span>
+      </motion.span>
+    </motion.span>
+  );
+}
