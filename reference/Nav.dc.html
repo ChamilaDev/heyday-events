@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Navigation — Heyday</title>
+<link rel="stylesheet" href="./heyday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.nvl{font-size:16px;font-weight:600;text-decoration:none;padding:8px 2px;position:relative}.nvl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.nvl:hover::after{transform:scaleX(1)}@media (min-width:761px){.mb{display:none!important}}</style>
+</helmet>
+<header class="hd" style="background: var(--paper); position: relative; z-index: 5">
+<div class="wrap" style="height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="Main.dc.html" aria-label="Heyday home" style="display: flex; align-items: center; gap: 8px; text-decoration: none">
+<svg viewBox="0 0 40 40" width="30" height="30" class="sticker" style="animation-duration: 12s" aria-hidden="true"><path d="M20 0l4 13 13-4-9 11 9 11-13-4-4 13-4-13-13 4 9-11-9-11 13 4z" fill="#ff4d2e"/></svg>
+<span style="font: 800 30px/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em">heyday</span>
+</a>
+<nav aria-label="Main" class="hide-m" style="display: flex; gap: 32px; align-items: center">
+<a class="nvl" href="Work.dc.html" style="{{s.work}}">Work</a>
+<a class="nvl" href="Services.dc.html" style="{{s.services}}">Services</a>
+<a class="nvl" href="About.dc.html" style="{{s.about}}">About</a>
+<a class="nvl" href="Journal.dc.html" style="{{s.journal}}">Journal</a>
+<a class="nvl" href="Contact.dc.html" style="{{s.contact}}">Contact</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a href="Contact.dc.html" class="btn btn-ink hide-m" style="height: 48px; font-size: 15px">Plan an event<span class="ar" style="width: 32px; height: 32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<button class="mb" onClick="{{toggle}}" aria-label="{{menuLabel}}" aria-expanded="{{openStr}}" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--ink); color: var(--white); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Mobile" class="mb" style="background: var(--ink); color: var(--white); padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 4px">
+<a href="Work.dc.html" style="font: 800 44px/1.15 'Bricolage Grotesque', sans-serif; text-decoration: none">Work</a>
+<a href="Services.dc.html" style="font: 800 44px/1.15 'Bricolage Grotesque', sans-serif; text-decoration: none">Services</a>
+<a href="About.dc.html" style="font: 800 44px/1.15 'Bricolage Grotesque', sans-serif; text-decoration: none">About</a>
+<a href="Journal.dc.html" style="font: 800 44px/1.15 'Bricolage Grotesque', sans-serif; text-decoration: none">Journal</a>
+<a href="Contact.dc.html" style="font: 800 44px/1.15 'Bricolage Grotesque', sans-serif; text-decoration: none; color: var(--sun)">Plan an event →</a>
+</nav>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","work","services","about","journal","contact"],"default":"home"},"$preview":{"width":1440,"height":88}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'home';
+    const s = {};
+    ['work','services','about','journal','contact'].forEach((k) => { s[k] = k === a ? 'color: var(--tomato)' : ''; });
+    const open = !!(this.state && this.state.open);
+    return { s, open, openStr: open ? 'true' : 'false', menuLabel: open ? 'Close menu' : 'Open menu', toggle: () => this.setState({ open: !open }) };
+  }
+}
+</script>
+</body>
+</html>

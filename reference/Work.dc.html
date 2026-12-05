@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work — Heyday</title>
+<link rel="stylesheet" href="./heyday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hd" style="min-height: 4650px">
+<dc-import name="Nav" active="work" hint-size="100%,88px"></dc-import>
+<section style="padding: 56px 0 64px">
+<div class="wrap">
+<p class="kicker fade" style="margin-bottom: 28px">Selected work · 2019–2026</p>
+<div class="stack-m" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h1 class="mega"><span style="display: block; overflow: hidden"><span class="rise">The</span> <span class="rise d1 serif" style="color: var(--tomato)">proof.</span></span></h1>
+<p class="lead fade" style="max-width: 420px; padding-bottom: 16px">48 projects from a 90-guest dinner to an 18,000-person festival. Here are some we can show you.</p>
+</div>
+<div class="fade" role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}">{{f.label}} <span style="opacity: .6; margin-left: 6px; font-size: 13px">{{f.count}}</span></button></sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 140px">
+<div class="wrap">
+<div class="g1-m" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; align-items: start">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="9">
+<a href="{{p.href}}" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px; margin-top: {{p.offset}}">
+<div class="ph lift" style="--c: {{p.color}}; height: {{p.h}}"><span class="cap">{{p.photo}}</span><span style="position: absolute; top: 16px; right: 16px; padding: 6px 12px; border-radius: 999px; background: #ffffff; color: #121212; font-size: 12.5px; font-weight: 700">{{p.type}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="font-size: 30px">{{p.title}}</h2><span style="font-size: 14px; font-weight: 600; white-space: nowrap">{{p.year}}</span></div>
+<p style="color: var(--ink-2); font-size: 16px; margin-top: -6px">{{p.place}} · {{p.stat}}</p>
+</a>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; margin-top: 80px"><button class="btn btn-ghost" style="height: 56px">Load 12 more projects</button></div>
+</div>
+</section>
+
+<section style="padding: 0 0 120px">
+<div class="wrap">
+<div style="background: var(--sun); border-radius: 48px; padding: clamp(40px,6vw,88px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center" class="g1-m">
+<div class="span-m" style="grid-column: span 7"><p class="kicker">Brands we’ve worked with</p><p style="font: 800 clamp(30px,3.4vw,52px)/1.08 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; margin-top: 18px">Nordlys Audio, Mariner Bank, Volta Motors, Orla Hotels, Kiln Design Week, Fennel &amp; Co, Atlas Air, Brightline Pharma and 60 more.</p></div>
+<div class="span-m" style="grid-column: span 5; display: flex; justify-content: flex-end"><svg class="sticker" viewBox="0 0 200 200" width="220" height="220" aria-hidden="true"><defs><path id="hdw" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#121212"/><text font-family="Bricolage Grotesque" font-weight="700" font-size="18" letter-spacing="3" fill="#ffc93c"><textPath href="#hdw">94% BOOK AGAIN · 94% BOOK AGAIN · </textPath></text><path d="M100 72l6 19 19-6-13 15 13 15-19-6-6 19-6-19-19 6 13-15-13-15 19 6z" fill="#ff4d2e"/></svg></div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4650}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const f = (this.state && this.state.f) || 'All';
+    const projects = [
+      { title: 'Nordlys Summit 2026', type: 'Corporate', place: 'Lisbon', stat: '2,400 guests', year: '2026', color: '#2d3af2', photo: 'Photo · Keynote stage', href: 'CaseStudy.dc.html' },
+      { title: 'Saltwater Festival', type: 'Festival', place: 'Comporta', stat: '18,400 over 3 days', year: '2026', color: '#ff4d2e', photo: 'Photo · Main stage at dusk', href: 'Work.dc.html' },
+      { title: 'Amara & Theo', type: 'Private', place: 'Douro Valley', stat: '160 guests', year: '2026', color: '#ffc93c', photo: 'Photo · Long table in the vines', href: 'Work.dc.html' },
+      { title: 'Volta EV launch', type: 'Corporate', place: 'Dubai', stat: '900 guests, 41M views', year: '2025', color: '#121212', photo: 'Photo · Car reveal', href: 'Work.dc.html' },
+      { title: 'Mariner Bank at 50', type: 'Corporate', place: 'London', stat: '720-seat gala', year: '2025', color: '#3ddc97', photo: 'Photo · Gala in a glasshouse', href: 'Work.dc.html' },
+      { title: 'Kiln Design Week', type: 'Festival', place: 'London', stat: '42 venues, 9 days', year: '2025', color: '#ffb3d1', photo: 'Photo · Opening night party', href: 'Work.dc.html' },
+      { title: 'A 50th in Marrakech', type: 'Private', place: 'Marrakech', stat: '120 guests, 3 nights', year: '2025', color: '#ff4d2e', photo: 'Photo · Courtyard at night', href: 'Work.dc.html' },
+      { title: 'Orla Hotels kick-off', type: 'Corporate', place: 'Muscat', stat: '1,100 staff', year: '2024', color: '#ffc93c', photo: 'Photo · Desert arena', href: 'Work.dc.html' },
+      { title: 'Lumen Night Market', type: 'Festival', place: 'Lisbon', stat: '6,000 a night', year: '2024', color: '#2d3af2', photo: 'Photo · Lantern-lit stalls', href: 'Work.dc.html' },
+    ];
+    const heights = ['520px', '400px', '460px'];
+    const offsets = ['0px', '96px', '40px'];
+    const list = f === 'All' ? projects : projects.filter((p) => p.type === f);
+    const shown = list.map((p, i) => ({ ...p, h: heights[i % 3], offset: offsets[i % 3] }));
+    const labels = ['All', 'Corporate', 'Private', 'Festival'];
+    const filters = labels.map((l) => ({ label: l === 'Festival' ? 'Festivals' : l, count: l === 'All' ? projects.length : projects.filter((p) => p.type === l).length,
+      cls: l === f ? 'chip on' : 'chip', pressed: l === f ? 'true' : 'false', pick: () => this.setState({ f: l }) }));
+    return { filters, shown };
+  }
+}
+
+</script>
+</body>
+</html>

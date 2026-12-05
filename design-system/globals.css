@@ -1,0 +1,73 @@
+/* Heyday — brand tokens for Tailwind CSS v4. Copy to src/app/globals.css.
+   Fonts are loaded with next/font in app/layout.tsx and exposed as CSS variables:
+   --font-bricolage (display), --font-instrument-sans (body), --font-instrument-serif (italic accents). */
+@import "tailwindcss";
+
+@theme {
+  /* colour */
+  --color-ink: #121212;
+  --color-ink-2: #4a4a4a;
+  --color-ink-3: #6b6b66;
+  --color-paper: #fafaf7;
+  --color-white: #ffffff;
+  --color-line: #e4e2dc;
+  --color-tomato: #ff4d2e;     /* always with ink text */
+  --color-cobalt: #2d3af2;     /* white text ok */
+  --color-sun: #ffc93c;        /* always with ink text */
+  --color-sun-deep: #b07f00;   /* sunflower as TEXT on paper (passes contrast) */
+  --color-mint: #3ddc97;       /* ink text */
+  --color-blush: #ffb3d1;      /* ink text */
+  --color-night-line: #3a3a3a; /* hairlines on ink */
+  --color-night-text: #c9c9c4; /* secondary text on ink */
+
+  /* type */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", serif;
+
+  /* radius */
+  --radius-card: 1.75rem;   /* 28px cards, photos */
+  --radius-panel: 2.25rem;  /* 36px service panel, contact cards */
+  --radius-band: 3rem;      /* 48px full-width colour bands, footer top */
+
+  /* easing */
+  --ease-out-expo: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  /* keyframes used by utilities below */
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-marquee-slow: marquee 48s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee { to { transform: translateX(-100%); } }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper text-ink font-sans; font-size: 17px; line-height: 1.55; overflow-x: hidden; }
+  h1, h2, h3, h4 { @apply font-display font-extrabold; letter-spacing: -0.035em; line-height: 0.92; }
+  :focus-visible { outline: 2px solid var(--color-tomato); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-10 max-md:px-5; }
+  .kicker { @apply text-[13px] font-semibold uppercase tracking-[0.14em]; }
+  .serif-accent { @apply font-serif italic font-normal; letter-spacing: -0.01em; }
+  .text-mega { font-size: clamp(64px, 10.5vw, 168px); }
+  .text-xl-display { font-size: clamp(48px, 7vw, 104px); }
+  .text-lg-display { font-size: clamp(40px, 5vw, 72px); }
+  .text-md-display { font-size: clamp(28px, 3vw, 44px); line-height: 1; }
+  .text-lead { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; @apply text-ink-2; }
+  /* Photo placeholder: colour from --c, 135° stripes */
+  .photo-ph {
+    background-color: var(--c, var(--color-cobalt));
+    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.09) 0 2px, transparent 2px 14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

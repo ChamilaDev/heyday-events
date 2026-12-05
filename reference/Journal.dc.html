@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journal — Heyday</title>
+<link rel="stylesheet" href="./heyday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hd" style="min-height: 4000px">
+<dc-import name="Nav" active="journal" hint-size="100%,88px"></dc-import>
+<section style="padding: 56px 0 64px">
+<div class="wrap">
+<p class="kicker fade" style="margin-bottom: 28px">Journal</p>
+<h1 class="mega"><span style="display: block; overflow: hidden"><span class="rise">Notes from</span></span><span style="display: block; overflow: hidden"><span class="rise d1 serif" style="color: var(--cobalt)">backstage.</span></span></h1>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<div class="wrap">
+<a href="Journal.dc.html" class="lift g1-m" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center; text-decoration: none; background: var(--ink); color: var(--white); border-radius: 40px; padding: 20px">
+<div class="ph span-m" style="--c: var(--tomato); grid-column: span 7; height: 460px; border-radius: 28px"><span class="cap">Photo · Saltwater site from the air</span></div>
+<div class="span-m" style="grid-column: span 5; padding: 20px 28px 20px 0; display: flex; flex-direction: column; gap: 18px">
+<p class="kicker" style="color: var(--sun)">Featured · Festivals · 12 min read</p>
+<h2 style="font-size: clamp(36px,3.6vw,56px)">How we cut Saltwater’s waste by 71% in four summers</h2>
+<p style="color: #c9c9c4">Deposit cups, a reusable stage and a very stubborn sustainability lead. The full numbers, including what didn’t work.</p>
+<p style="display: flex; align-items: center; gap: 12px; margin-top: 8px"><span style="width: 40px; height: 40px; border-radius: 50%; background: var(--mint); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 700">TM</span><span><b>Theo Mensah</b><br><span style="color: #c9c9c4; font-size: 15px">Festival Producer · 28 Nov 2026</span></span></p>
+</div>
+</a>
+</div>
+</section>
+
+<section style="padding: 0 0 140px">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px" role="group" aria-label="Filter articles">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+<div class="g1-m" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<a href="Journal.dc.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<div class="ph lift" style="--c: {{p.color}}; height: 300px"><span class="cap">{{p.photo}}</span></div>
+<p class="kicker" style="color: var(--ink-2)">{{p.cat}} · {{p.read}}</p>
+<h3 style="font-size: 28px; line-height: 1.02">{{p.title}}</h3>
+<p style="color: var(--ink-2); font-size: 16px">{{p.excerpt}}</p>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 120px">
+<div class="wrap">
+<div class="g1-m" style="background: var(--sun); border-radius: 48px; padding: clamp(40px,6vw,80px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: end">
+<div class="span-m" style="grid-column: span 7"><h2 class="h-lg">One good email <span class="serif">a month.</span></h2><p style="margin-top: 16px; font-size: 18px; max-width: 520px">New venues, behind-the-scenes builds and the occasional disaster story. 6,200 planners already read it.</p></div>
+<form class="span-m" style="grid-column: span 5; display: flex; flex-direction: column; gap: 16px" aria-label="Journal newsletter">
+<div><label class="lbl" for="jn">Email address</label><input id="jn" class="in" type="email" placeholder="you@company.com"></div>
+<button type="button" class="btn btn-ink" style="align-self: flex-start">Subscribe<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</form>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cat = (this.state && this.state.cat) || 'All';
+    const all = [
+      { cat: 'Venues', read: '6 min', title: 'Nine Lisbon venues nobody has booked yet', excerpt: 'Old factories, a tram depot and a rooftop with the best sunset in Alfama.', color: '#2d3af2', photo: 'Photo · Tram depot interior' },
+      { cat: 'Weddings', read: '8 min', title: 'The wet-weather plan: our 112 rainy days', excerpt: 'What we keep in the van, and why every quote includes a marquee you hope you won’t need.', color: '#ffb3d1', photo: 'Photo · Marquee in the rain' },
+      { cat: 'Production', read: '10 min', title: 'Building a 40-metre stage without touching a wall', excerpt: 'Free-standing truss, ballast maths and a very patient heritage officer.', color: '#121212', photo: 'Photo · Truss towers going up' },
+      { cat: 'Corporate', read: '5 min', title: 'Why we cap keynotes at 18 minutes', excerpt: 'Attention, energy and the science of a room that stays awake after lunch.', color: '#ff4d2e', photo: 'Photo · Speaker on stage' },
+      { cat: 'Festivals', read: '7 min', title: 'Zero queues at the bar: how cashless changed Saltwater', excerpt: 'Average wait went from 14 minutes to 90 seconds. Here is the set-up.', color: '#ffc93c', photo: 'Photo · Festival bar' },
+      { cat: 'Production', read: '4 min', title: 'Inside our London workshop', excerpt: 'Where 300 reusable set pieces live between shows, and what each one has been.', color: '#3ddc97', photo: 'Photo · Workshop shelves' },
+    ];
+    const labels = ['All', 'Corporate', 'Weddings', 'Festivals', 'Production', 'Venues'];
+    const cats = labels.map((l) => ({ label: l, cls: l === cat ? 'chip on' : 'chip', pressed: l === cat ? 'true' : 'false', pick: () => this.setState({ cat: l }) }));
+    const posts = cat === 'All' ? all : all.filter((p) => p.cat === cat);
+    return { cats, posts };
+  }
+}
+
+</script>
+</body>
+</html>

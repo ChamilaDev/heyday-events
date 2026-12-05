@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact — Heyday</title>
+<link rel="stylesheet" href="./heyday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hd" style="min-height: 2850px">
+<dc-import name="Nav" active="contact" hint-size="100%,88px"></dc-import>
+<section style="padding: 56px 0 140px">
+<div class="wrap">
+<p class="kicker fade" style="margin-bottom: 28px">Contact</p>
+<h1 class="mega"><span style="display: block; overflow: hidden"><span class="rise">Tell us</span></span><span style="display: block; overflow: hidden"><span class="rise d1">the</span> <span class="rise d2 serif" style="color: var(--tomato)">plan.</span></span></h1>
+<div class="g1-m" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px; margin-top: 64px; align-items: start">
+<div class="span-m" style="grid-column: span 7">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="background: var(--mint); border-radius: 36px; padding: 48px; display: flex; flex-direction: column; gap: 18px">
+<svg class="pop" viewBox="0 0 40 40" width="64" height="64" aria-hidden="true"><path d="M20 0l4 13 13-4-9 11 9 11-13-4-4 13-4-13-13 4 9-11-9-11 13 4z" fill="#121212"/></svg>
+<h2 class="h-md">Got it, {{firstName}}. Jonas will call you within one working day.</h2>
+<p style="font-size: 18px">We’ve sent a copy of your brief to your inbox. In the meantime, have a look at <a href="Work.dc.html" class="link">projects like yours</a>.</p>
+<button class="btn btn-ghost" style="align-self: flex-start" onClick="{{reset}}">Send another brief</button>
+</div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form aria-label="Event enquiry" style="display: flex; flex-direction: column; gap: 40px">
+<fieldset style="border: 0; padding: 0; margin: 0"><legend class="lbl" style="margin-bottom: 14px">What are you planning?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{types}}" as="t" hint-placeholder-count="6"><button type="button" class="{{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+</fieldset>
+<div class="g1-m" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<div><label class="lbl" for="cn">Your name</label><input id="cn" class="in" placeholder="Alex Morgan" value="{{name}}" onInput="{{setName}}"></div>
+<div><label class="lbl" for="ce">Email</label><input id="ce" class="in" type="email" placeholder="alex@company.com"></div>
+<div><label class="lbl" for="cc">Company <span style="text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ink-2)">(optional)</span></label><input id="cc" class="in" placeholder="Company name"></div>
+<div><label class="lbl" for="cd">Rough date</label><input id="cd" class="in" placeholder="e.g. June 2027"></div>
+<div><label class="lbl" for="cg">Guests</label><input id="cg" class="in" placeholder="e.g. 250"></div>
+<div><label class="lbl" for="cl">Where?</label><input id="cl" class="in" placeholder="City, country or “help us choose”"></div>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 0"><legend class="lbl" style="margin-bottom: 14px">Budget</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{budgets}}" as="b" hint-placeholder-count="5"><button type="button" class="{{b.cls}}" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}">{{b.label}}</button></sc-for></div>
+</fieldset>
+<div><label class="lbl" for="cm">Anything else?</label><textarea id="cm" class="in" rows="4" placeholder="The idea, the mood, the must-haves, the fears"></textarea></div>
+<div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<button type="button" class="btn btn-tom" style="height: 64px; font-size: 18px" onClick="{{send}}">Send the brief<span class="ar" style="width: 44px; height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+<p style="font-size: 15px; color: var(--ink-2)">We reply within one working day. No mailing lists.</p>
+</div>
+</form>
+</sc-if>
+</div>
+<aside class="span-m" style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 20px">
+<div style="background: var(--ink); color: var(--white); border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div class="ph" style="--c: var(--cobalt); width: 88px; height: 88px; border-radius: 50%"></div>
+<div><p class="kicker" style="color: var(--sun)">Your first call</p><h3 style="font-size: 32px; margin-top: 8px">Jonas Weber</h3><p style="color: #c9c9c4">Head of Client Partnerships</p></div>
+<p style="font-size: 16px; color: #d6d6d0">“I’ll ask a lot of questions, give you an honest budget range and tell you if we’re not the right fit.”</p>
+<a href="Contact.dc.html" class="link" style="color: var(--sun); font-size: 18px">hello@heyday.events</a>
+</div>
+<div style="border-radius: 32px; box-shadow: inset 0 0 0 1.5px var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div><p class="kicker" style="color: var(--tomato)">London</p><p style="margin-top: 4px">+44 20 7946 0321</p></div>
+<div class="hr"></div>
+<div><p class="kicker" style="color: #b07f00">Lisbon</p><p style="margin-top: 4px">+351 21 000 4410</p></div>
+<div class="hr"></div>
+<div><p class="kicker" style="color: var(--cobalt)">Dubai</p><p style="margin-top: 4px">+971 4 000 2218</p></div>
+</div>
+<div style="background: var(--sun); border-radius: 32px; padding: 28px"><p class="kicker">Planning a wedding?</p><p style="font: 700 24px/1.1 'Bricolage Grotesque', sans-serif; margin-top: 10px">Inês runs our weddings team and books calls on Tuesdays and Thursdays.</p><a href="Contact.dc.html" class="link" style="display: inline-block; margin-top: 14px">Book a wedding call →</a></div>
+</aside>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2850}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const type = st.type ?? 'Conference';
+    const budget = st.budget ?? '£60–150k';
+    const name = st.name ?? '';
+    const sent = !!st.sent;
+    const typeLabels = ['Conference', 'Product launch', 'Gala or awards', 'Wedding', 'Private party', 'Festival'];
+    const budgetLabels = ['Under £30k', '£30–60k', '£60–150k', '£150–400k', '£400k+', 'Not sure yet'];
+    const types = typeLabels.map((l) => ({ label: l, cls: l === type ? 'chip on' : 'chip', pressed: l === type ? 'true' : 'false', pick: () => this.setState({ type: l }) }));
+    const budgets = budgetLabels.map((l) => ({ label: l, cls: l === budget ? 'chip on' : 'chip', pressed: l === budget ? 'true' : 'false', pick: () => this.setState({ budget: l }) }));
+    const firstName = (name.trim().split(' ')[0]) || 'thanks';
+    return {
+      types, budgets, name, sent, notSent: !sent, firstName,
+      setName: (e) => this.setState({ name: e.target.value }),
+      send: () => this.setState({ sent: true }),
+      reset: () => this.setState({ sent: false })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services — Heyday</title>
+<link rel="stylesheet" href="./heyday.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hd" style="min-height: 4500px">
+<dc-import name="Nav" active="services" hint-size="100%,88px"></dc-import>
+<section style="padding: 56px 0 100px">
+<div class="wrap">
+<p class="kicker fade" style="margin-bottom: 28px">Services</p>
+<h1 class="h-xl" style="max-width: 1200px"><span style="display: block; overflow: hidden"><span class="rise">Six kinds of</span></span><span style="display: block; overflow: hidden"><span class="rise d1 serif" style="color: var(--cobalt)">unforgettable,</span> <span class="rise d2">one team.</span></span></h1>
+<p class="lead fade" style="max-width: 640px; margin-top: 32px">Pick what you’re planning. Every service comes with a single producer, our in-house crew and a budget you can actually read.</p>
+</div>
+</section>
+
+<section style="padding: 0 0 140px">
+<div class="wrap g1-m" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: start">
+<div class="span-m" style="grid-column: span 5; border-top: 1.5px solid var(--ink)" role="tablist" aria-label="Services">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+<button role="tab" aria-selected="{{s.selected}}" onClick="{{s.pick}}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 22px 4px; border: 0; border-bottom: 1.5px solid var(--ink); background: transparent; cursor: pointer; text-align: left; color: var(--ink); font-family: inherit">
+<span style="font: 700 15px 'Instrument Sans', sans-serif; width: 28px; opacity: .6">{{s.no}}</span>
+<span style="flex: 1; font: 800 clamp(26px,2.6vw,40px)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; {{s.titleStyle}}">{{s.title}}</span>
+<span style="width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; transition: transform .35s, background .2s; {{s.dotStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
+</sc-for>
+</div>
+<div class="span-m" style="grid-column: span 7" role="tabpanel">
+<div style="border-radius: 36px; padding: 40px; background: {{cur.bg}}; color: {{cur.fg}}; display: flex; flex-direction: column; gap: 28px">
+<div class="ph" style="--c: rgba(18,18,18,.18); height: 320px; border-radius: 24px"><span class="cap">{{cur.photo}}</span></div>
+<div><p class="kicker">{{cur.no}} · {{cur.title}}</p><h2 style="font-size: clamp(36px,3.6vw,56px); margin-top: 14px">{{cur.headline}}</h2><p style="margin-top: 16px; font-size: 18px; max-width: 560px">{{cur.intro}}</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px">
+<sc-for list="{{cur.includes}}" as="inc" hint-placeholder-count="4"><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; font-weight: 500"><svg width="18" height="18" viewBox="0 0 40 40" style="margin-top: 3px" aria-hidden="true"><path d="M20 0l4 13 13-4-9 11 9 11-13-4-4 13-4-13-13 4 9-11-9-11 13 4z" fill="currentColor"/></svg>{{inc}}</li></sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 24px; border-top: 1.5px solid currentColor">
+<div><p class="kicker" style="opacity: .75">Typical size</p><p style="font: 700 24px 'Bricolage Grotesque', sans-serif; margin-top: 4px">{{cur.size}}</p></div>
+<div><p class="kicker" style="opacity: .75">Plan ahead</p><p style="font: 700 24px 'Bricolage Grotesque', sans-serif; margin-top: 4px">{{cur.lead}}</p></div>
+<div><p class="kicker" style="opacity: .75">Recent</p><p style="font: 700 24px 'Bricolage Grotesque', sans-serif; margin-top: 4px">{{cur.recent}}</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: var(--ink); color: var(--white); padding: 120px 0; border-radius: 48px; margin: 0 16px">
+<div class="wrap">
+<h2 class="h-xl" style="margin-bottom: 20px">Three ways to <span class="serif" style="color: var(--sun)">work with us</span></h2>
+<p class="lead" style="color: #c9c9c4; max-width: 620px; margin-bottom: 56px">Budgets below cover our fees and production. Venue, catering and travel are quoted at cost with no hidden margin.</p>
+<div class="g1-m" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="lift" style="border-radius: 28px; box-shadow: inset 0 0 0 1.5px #3a3a3a; padding: 32px; display: flex; flex-direction: column; gap: 16px"><p class="kicker" style="color: #9a9a95">On the day</p><h3 style="font-size: 36px">Show crew</h3><p style="color: #c9c9c4; font-size: 16px">You’ve planned it; we run it. Producer, stage manager, technicians and a rehearsal the day before.</p><p style="margin-top: auto; font: 700 22px 'Bricolage Grotesque', sans-serif">From £18k</p></div>
+<div class="lift" style="border-radius: 28px; background: var(--sun); color: var(--ink); padding: 32px; display: flex; flex-direction: column; gap: 16px; transform: translateY(-16px)"><p class="kicker">Most booked</p><h3 style="font-size: 36px">Full production</h3><p style="font-size: 16px">Concept to clean-up: venue, design, suppliers, guests, show-calling and a debrief.</p><p style="margin-top: auto; font: 700 22px 'Bricolage Grotesque', sans-serif">From £60k</p></div>
+<div class="lift" style="border-radius: 28px; box-shadow: inset 0 0 0 1.5px #3a3a3a; padding: 32px; display: flex; flex-direction: column; gap: 16px"><p class="kicker" style="color: #9a9a95">Year-round</p><h3 style="font-size: 36px">Events partner</h3><p style="color: #c9c9c4; font-size: 16px">A dedicated team for brands running 6+ events a year, with one retainer and one calendar.</p><p style="margin-top: auto; font: 700 22px 'Bricolage Grotesque', sans-serif">Retainer from £14k / month</p></div>
+</div>
+<div style="margin-top: 72px">
+<p class="kicker" style="color: var(--sun); margin-bottom: 18px">Add to any event</p>
+<div class="marquee slow" style="font: 700 28px/1 'Bricolage Grotesque', sans-serif">
+<div><span>Venue finding</span><span style="color: var(--tomato)">●</span><span>Set &amp; spatial design</span><span style="color: var(--tomato)">●</span><span>Sound, light &amp; video</span><span style="color: var(--tomato)">●</span><span>Guest app &amp; RSVPs</span><span style="color: var(--tomato)">●</span><span>Travel &amp; hotels</span><span style="color: var(--tomato)">●</span><span>Talent booking</span><span style="color: var(--tomato)">●</span><span>Waste report</span><span style="color: var(--tomato)">●</span></div>
+<div aria-hidden="true"><span>Venue finding</span><span style="color: var(--tomato)">●</span><span>Set &amp; spatial design</span><span style="color: var(--tomato)">●</span><span>Sound, light &amp; video</span><span style="color: var(--tomato)">●</span><span>Guest app &amp; RSVPs</span><span style="color: var(--tomato)">●</span><span>Travel &amp; hotels</span><span style="color: var(--tomato)">●</span><span>Talent booking</span><span style="color: var(--tomato)">●</span><span>Waste report</span><span style="color: var(--tomato)">●</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 140px 0">
+<div class="wrap g1-m" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px">
+<div class="span-m" style="grid-column: span 4"><h2 class="h-lg">Good <span class="serif" style="color: var(--tomato)">questions</span></h2><p style="margin-top: 20px; color: var(--ink-2)">Can’t see yours? <a href="Contact.dc.html" class="link">Ask Jonas</a>, he answers within a day.</p></div>
+<div class="span-m" style="grid-column: span 8; border-top: 1.5px solid var(--ink)">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+<div style="border-bottom: 1.5px solid var(--ink)">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; border: 0; background: transparent; cursor: pointer; text-align: left; color: var(--ink); font: 700 24px/1.2 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em">{{f.q}}<span style="width: 40px; height: 40px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; transition: transform .3s; {{f.iconStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p style="padding: 0 64px 28px 0; font-size: 18px; color: var(--ink-2)">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const sel = st.sel ?? 0;
+    const open = st.open ?? 0;
+    const data = [
+      { title: 'Conferences & summits', bg: '#2d3af2', fg: '#ffffff', headline: 'Two days people will clear their diaries for.', intro: 'Product summits, sales kick-offs and industry conferences with stages built for the content, not the other way round.', includes: ['Agenda and speaker coaching', 'Stage, AV and live streaming', 'Registration and guest app', 'Breakout and networking design'], size: '300–5,000', lead: '6–9 months', recent: 'Nordlys Summit', photo: 'Photo · Keynote stage, Nordlys Summit' },
+      { title: 'Product launches', bg: '#ff4d2e', fg: '#121212', headline: 'One reveal. Everyone filming it.', intro: 'Launch moments for press, partners and the public, designed to look as good on a phone screen as in the room.', includes: ['Reveal concept and staging', 'Press and influencer programme', 'Content capture on site', 'Embargo-safe guest management'], size: '80–1,500', lead: '3–6 months', recent: 'Volta EV, Dubai', photo: 'Photo · Car reveal under kinetic lights' },
+      { title: 'Galas & awards', bg: '#ffc93c', fg: '#121212', headline: 'Black tie that doesn’t feel stiff.', intro: 'Dinners and award nights with pace: short speeches, great food and a dance floor that fills before dessert.', includes: ['Run-of-show and scripting', 'Table plans and seating app', 'Host and entertainment booking', 'Fundraising tech for charity nights'], size: '150–1,200', lead: '4–8 months', recent: 'Mariner Bank 50', photo: 'Photo · Gala dinner in a glasshouse' },
+      { title: 'Weddings', bg: '#ffb3d1', fg: '#121212', headline: 'Your wedding, minus the spreadsheet.', intro: 'Full planning or the final months, in the UK, Portugal and across the Gulf. You make the decisions; we make them happen.', includes: ['Venue and supplier shortlists', 'Design, florals and styling', 'Guest travel and hotel blocks', 'A coordinator glued to your side'], size: '40–400', lead: '9–18 months', recent: 'Amara & Theo', photo: 'Photo · Ceremony in the vines' },
+      { title: 'Private celebrations', bg: '#3ddc97', fg: '#121212', headline: 'Birthdays that become legends.', intro: 'Milestones, anniversaries and weekend takeovers with the same crew and care we bring to a 5,000-person summit.', includes: ['Concept and theme design', 'Venue takeovers and villas', 'Music, performers and surprises', 'Discreet, NDA-friendly team'], size: '20–300', lead: '2–6 months', recent: 'A 50th in Marrakech', photo: 'Photo · Courtyard party at night' },
+      { title: 'Festivals', bg: '#121212', fg: '#ffffff', headline: 'Thousands of people, zero queues.', intro: 'Music, food and culture festivals from licence application to the last litter pick, run by people who have done it for nine summers.', includes: ['Licensing and safety plans', 'Site design and build', 'Artist liaison and stage management', 'Ticketing, bars and cashless'], size: '2,000–25,000', lead: '9–12 months', recent: 'Saltwater Festival', photo: 'Photo · Festival main stage from the crowd' },
+    ];
+    const services = data.map((d, i) => ({
+      no: String(i + 1).padStart(2, '0'), title: d.title, selected: i === sel ? 'true' : 'false',
+      titleStyle: i === sel ? 'color: #121212' : 'color: rgba(18,18,18,.42)',
+      dotStyle: i === sel ? 'background: #121212; color: #ffffff; transform: rotate(-45deg)' : 'background: transparent; color: #121212; box-shadow: inset 0 0 0 1.5px #121212',
+      pick: () => this.setState({ sel: i })
+    }));
+    const c = data[sel];
+    const cur = { ...c, no: String(sel + 1).padStart(2, '0') };
+    const qa = [
+      ['How early should we get in touch?', 'For conferences and weddings, 9–12 months gives you the best venues. We have turned launches around in six weeks, but it costs more and limits the options.'],
+      ['Do you work outside your three cities?', 'Yes. We have produced events in 31 countries. Our crew travels with our own kit, so quality doesn’t drop when the postcode changes.'],
+      ['How do your fees work?', 'A fixed production fee agreed up front, plus suppliers at cost. You see every invoice. If we save money on a supplier, you keep it.'],
+      ['Can you work with our existing agency or venue?', 'Often. We regularly slot in alongside brand agencies, in-house teams and venue coordinators, and we’re happy to just run the show.'],
+      ['What happens if it rains?', 'There is always a wet-weather plan, costed and ready before the contract is signed. We have used it 112 times so far.'],
+    ];
+    const faqs = qa.map(([q, a], i) => ({ q, a, open: i === open, expanded: i === open ? 'true' : 'false',
+      iconStyle: i === open ? 'background: #ff4d2e; color: #121212; transform: rotate(45deg)' : 'background: transparent; color: #121212; box-shadow: inset 0 0 0 1.5px #121212',
+      toggle: () => this.setState({ open: i === open ? -1 : i }) }));
+    return { services, cur, faqs };
+  }
+}
+
+</script>
+</body>
+</html>
