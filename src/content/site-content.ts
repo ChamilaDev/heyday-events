@@ -107,6 +107,22 @@ export const about = {
     { name: "Jonas Weber", role: "Head of Client Partnerships", color: "cobalt" as BrandColor },
   ],
   hiring: "We’re hiring 4 roles",
+  // Section copy taken from reference/About.dc.html.
+  kicker: "About Heyday",
+  heroHeadline: { line1: "64 people who", line2: "live for the", accent: "night before." },
+  timelineHeading: { before: "A short,", accent: "loud", after: "history" },
+  valuesHeading: { before: "Four things we", accent: "won’t", after: "compromise on" },
+  teamHeading: { before: "The people", accent: "behind it" },
+  studiosHeading: { before: "Three studios,", accent: "one crew" },
+  // Hiring band (not in the reference; copy is new).
+  hiringBand: {
+    kicker: "Careers",
+    heading: "We’re hiring",
+    accent: "4 roles.",
+    text: "Producers and crew for London, Lisbon and Dubai. If you’d rather write a run-of-show than sleep in, we should talk.",
+    cta: { label: "Get in touch", href: "/contact" },
+    sticker: "WE’RE HIRING · WE’RE HIRING · ",
+  },
 };
 
 // ---------- Services ----------

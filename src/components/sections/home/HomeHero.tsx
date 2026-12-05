@@ -2,7 +2,7 @@ import { home, site } from "@/content/site-content";
 import { Button } from "@/components/ui/Button";
 import { SplitHeadline } from "@/components/ui/SplitHeadline";
 import { Sticker } from "@/components/ui/Sticker";
-import { HeroFade } from "./HeroFade";
+import { HeroFade } from "@/components/sections/HeroFade";
 import { HeroPhotos } from "./HeroPhotos";
 
 export function HomeHero() {

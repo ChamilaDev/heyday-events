@@ -8,7 +8,7 @@ import { easeOutExpo, viewportOnce } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn, cssColor } from "@/lib/utils";
 
-export type PhotoRounded = "card" | "panel" | "band" | "pill" | "none";
+export type PhotoRounded = "inner" | "card" | "panel" | "band" | "pill" | "none";
 
 type PhotoProps = {
   color?: BrandColor;
@@ -29,6 +29,7 @@ type PhotoProps = {
 };
 
 const radius: Record<PhotoRounded, { className: string; clip: string }> = {
+  inner: { className: "rounded-[20px]", clip: "20px" }, // photos nested inside a padded card
   card: { className: "rounded-card", clip: "28px" },
   panel: { className: "rounded-panel", clip: "36px" },
   band: { className: "rounded-band", clip: "48px" },
