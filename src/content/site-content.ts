@@ -243,6 +243,15 @@ export const posts = [
 ];
 export const newsletter = { heading: "One good email", accent: "a month.", text: "New venues, behind-the-scenes builds and the occasional disaster story. 6,200 planners already read it." };
 
+// Page copy taken from reference/Journal.dc.html.
+export const journalPage = {
+  kicker: "Journal",
+  heading: { line1: "Notes from", accent: "backstage." },
+  featuredLabel: "Featured",
+  filterLabel: "Filter articles",
+  newsletterForm: { label: "Email address", placeholder: "you@company.com", submit: "Subscribe", invalid: "That email doesn’t look right. Try again?", success: "You’re in.", successText: "The next one lands at the start of the month. No spam, ever." },
+};
+
 // ---------- Contact ----------
 export const contact = {
   eventTypes: ["Conference", "Product launch", "Gala or awards", "Wedding", "Private party", "Festival"],
@@ -252,4 +261,32 @@ export const contact = {
   firstCall: { name: "Jonas Weber", role: "Head of Client Partnerships", quote: "I’ll ask a lot of questions, give you an honest budget range and tell you if we’re not the right fit." },
   weddingCall: "Inês runs our weddings team and books calls on Tuesdays and Thursdays.",
   success: (firstName: string) => `Got it, ${firstName || "thanks"}. Jonas will call you within one working day.`,
+  // Page copy taken from reference/Contact.dc.html.
+  kicker: "Contact",
+  heading: { line1: "Tell us", line2: "the", accent: "plan." },
+  fields: {
+    eventType: "What are you planning?",
+    name: { label: "Your name", placeholder: "Alex Morgan" },
+    email: { label: "Email", placeholder: "alex@company.com" },
+    company: { label: "Company", optional: "(optional)", placeholder: "Company name" },
+    date: { label: "Rough date" },
+    guests: { label: "Guests", placeholder: "e.g. 250" },
+    location: { label: "Where?", optional: "(optional)", placeholder: "City, country or “help us choose”" },
+    budget: "Budget",
+    message: { label: "Anything else?", optional: "(optional)", placeholder: "The idea, the mood, the must-haves, the fears" },
+  },
+  errors: {
+    name: "Tell us your name.",
+    email: "That email doesn’t look right.",
+    date: "Pick a month from now onwards.",
+    guests: "Roughly how many? A whole number is fine.",
+    message: "Keep it under 2,000 characters.",
+  },
+  submit: "Send the brief",
+  sending: "Sending…",
+  successLink: { before: "In the meantime, have a look at", link: "projects like yours", href: "/work", after: "." },
+  reset: "Send another brief",
+  firstCallKicker: "Your first call",
+  wedding: { kicker: "Planning a wedding?", link: "Book a wedding call", subject: "Wedding call" },
+  studiosHeading: { before: "Or come", accent: "say hello" },
 };

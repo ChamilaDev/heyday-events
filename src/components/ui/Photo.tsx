@@ -26,6 +26,8 @@ type PhotoProps = {
   priority?: boolean;
   /** Clip-path wipe upward + scale settle when scrolled into view. */
   reveal?: boolean;
+  /** Show the caption chip on the placeholder. Turn off for tiny frames such as avatars. */
+  showCaption?: boolean;
   className?: string;
 };
 
@@ -63,6 +65,7 @@ export function Photo({
   sizes = "(max-width: 768px) 100vw, 50vw",
   priority,
   reveal = true,
+  showCaption = true,
   className,
 }: PhotoProps) {
   const reduced = usePrefersReducedMotion();
@@ -80,12 +83,14 @@ export function Photo({
   ) : (
     <>
       <span className="photo-ph photo-grain absolute inset-0" role="img" aria-label={alt ?? `Placeholder: ${caption}`} />
+      {showCaption && (
       <span className="absolute bottom-4 left-4 right-4 flex" aria-hidden="true">
         <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-ink/82 px-3.5 py-2 text-[12.5px] font-semibold leading-tight tracking-[0.02em] text-white">
           <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-sun" />
           <span className="truncate">Photo · {caption}</span>
         </span>
       </span>
+      )}
     </>
   );
 
