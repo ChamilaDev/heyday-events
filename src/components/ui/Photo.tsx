@@ -11,7 +11,8 @@ import { cn, cssColor } from "@/lib/utils";
 export type PhotoRounded = "inner" | "card" | "panel" | "band" | "pill" | "none";
 
 type PhotoProps = {
-  color?: BrandColor;
+  /** Brand colour, or "shade": a translucent ink tint that darkens whatever colour sits behind it. */
+  color?: BrandColor | "shade";
   /** Which shot belongs here. Shown on the placeholder chip; used as alt text when `alt` is missing. */
   caption: string;
   /** CSS aspect ratio such as "4/3" or "16/9". Use `height` instead for fixed-height frames. */
@@ -71,7 +72,7 @@ export function Photo({
   const frameStyle = {
     aspectRatio: height === undefined ? (aspect ?? "4/3") : undefined,
     height,
-    "--c": cssColor(color),
+    "--c": color === "shade" ? "color-mix(in srgb, var(--color-ink) 18%, transparent)" : cssColor(color),
   } as CSSProperties;
 
   const inner = src ? (

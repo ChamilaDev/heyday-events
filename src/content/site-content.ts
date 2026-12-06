@@ -134,6 +134,18 @@ export const services = [
   { title: "Private celebrations", bg: "mint" as BrandColor, headline: "Birthdays that become legends.", intro: "Milestones, anniversaries and weekend takeovers with the same crew and care we bring to a 5,000-person summit.", includes: ["Concept and theme design", "Venue takeovers and villas", "Music, performers and surprises", "Discreet, NDA-friendly team"], size: "20–300", lead: "2–6 months", recent: "A 50th in Marrakech", photo: "Courtyard party at night" },
   { title: "Festivals", bg: "ink" as BrandColor, headline: "Thousands of people, zero queues.", intro: "Music, food and culture festivals from licence application to the last litter pick, run by people who have done it for nine summers.", includes: ["Licensing and safety plans", "Site design and build", "Artist liaison and stage management", "Ticketing, bars and cashless"], size: "2,000–25,000", lead: "9–12 months", recent: "Saltwater Festival", photo: "Festival main stage from the crowd" },
 ];
+// Page copy taken from reference/Services.dc.html.
+export const servicesPage = {
+  kicker: "Services",
+  heroHeadline: { line1: "Six kinds of", accent: "unforgettable,", after: "one team." },
+  lead: "Pick what you’re planning. Every service comes with a single producer, our in-house crew and a budget you can actually read.",
+  listLabel: "Our services",
+  engagementsHeading: { before: "Three ways to", accent: "work with us" },
+  addOnsKicker: "Add to any event",
+  faqHeading: { before: "Good", accent: "questions" },
+  faqNote: { before: "Can’t see yours?", link: "Ask Jonas", href: "/contact", after: ", he answers within a day." },
+};
+
 export const engagements = [
   { kicker: "On the day", title: "Show crew", text: "You’ve planned it; we run it. Producer, stage manager, technicians and a rehearsal the day before.", price: "From £18k" },
   { kicker: "Most booked", title: "Full production", text: "Concept to clean-up: venue, design, suppliers, guests, show-calling and a debrief.", price: "From £60k", featured: true },
