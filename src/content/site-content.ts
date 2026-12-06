@@ -175,6 +175,21 @@ export const projects: { slug: string; title: string; type: ProjectType; place: 
   { slug: "lumen-night-market", title: "Lumen Night Market", type: "Festival", place: "Lisbon", stat: "6,000 a night", year: "2024", color: "cobalt", photo: "Lantern-lit stalls" },
 ];
 
+// Page copy taken from reference/Work.dc.html.
+export const workPage = {
+  kicker: "Selected work · 2019–2026",
+  heading: { before: "The", accent: "proof." },
+  lead: "48 projects from a 90-guest dinner to an 18,000-person festival. Here are some we can show you.",
+  filters: [
+    { value: "All", label: "All" },
+    { value: "Corporate", label: "Corporate" },
+    { value: "Private", label: "Private" },
+    { value: "Festival", label: "Festivals" },
+  ] as const,
+  caseStudySoon: "Case study soon",
+  brands: { kicker: "Brands we’ve worked with", sticker: "94% BOOK AGAIN · 94% BOOK AGAIN · " },
+};
+
 // ---------- Case study ----------
 export const caseStudy = {
   slug: "nordlys-summit-2026",
@@ -206,6 +221,9 @@ export const caseStudy = {
   ],
   quote: { text: "Our CEO called it the best two days in the company’s history. Our CFO called it under budget.", by: "Ingrid Solberg, VP Brand, Nordlys Audio" },
   next: { title: "Saltwater Festival", kicker: "Festival · Comporta", slug: "saltwater-festival" },
+  // Section copy taken from reference/CaseStudy.dc.html.
+  labels: { back: "All work", brief: "The brief", worldsKicker: "What we did", resultsKicker: "The morning after", next: "Next project" },
+  worldsHeading: { before: "Four worlds, one", accent: "soundtrack" },
 };
 
 // ---------- Journal ----------

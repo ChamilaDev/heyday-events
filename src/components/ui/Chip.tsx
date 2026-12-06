@@ -10,7 +10,7 @@ type ChipProps = {
   dot?: BrandColor;
   /** Optional count shown after the label (filter chips). */
   count?: number;
-  /** Selected state. Passing it (or onClick) renders a toggle <button> with aria-pressed. */
+  /** Selected (ink) style. With onClick it is a toggle <button> with aria-pressed; without, a highlighted tag. */
   active?: boolean;
   className?: string;
   children: ReactNode;
@@ -34,9 +34,10 @@ const hoverStyles = {
   white: "hover:bg-ink hover:text-white",
 } satisfies Record<ChipVariant, string>;
 
-/** Pill tag (h 40, 15px/600). Static <span> by default; an interactive filter toggle when `active` or `onClick` is set. */
+/** Pill tag (h 40, 15px/600). Static <span> by default; an interactive filter toggle when `onClick` is set. */
 export function Chip({ variant = "outline", dot, count, active, className, children, onClick, ...rest }: ChipProps) {
-  const interactive = active !== undefined || onClick !== undefined;
+  // Only onClick makes it a button; `active` alone just shows the selected style (e.g. a highlighted tag).
+  const interactive = onClick !== undefined;
 
   const classes = cn(
     "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-[18px] text-[15px] font-semibold",
