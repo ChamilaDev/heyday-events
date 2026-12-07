@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { motion } from "motion/react";
 import type { BrandColor } from "@/content/site-content";
+import photoManifest from "@/content/photo-manifest.json";
 import { viewportOnce, wordRise } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn, cssColor, textColor } from "@/lib/utils";
@@ -11,12 +13,15 @@ import { cn, cssColor, textColor } from "@/lib/utils";
  * A piece of a headline:
  * - a plain string (split into words; "\n" forces a line break)
  * - an accent: `serif` = Instrument Serif italic (optionally coloured), `highlight` = sunflower marker behind ink text
- * - an inline colour pill (decorative), as in the Home hero
+ * - an inline pill (decorative), as in the Home hero: a brand colour, filled with a photo when `photo` names a
+ *   caption that has a stock image (see Photo); the colour shows until it loads
  */
 export type HeadlinePart =
   | string
   | { text: string; accent: "serif" | "highlight"; color?: BrandColor }
-  | { pill: BrandColor };
+  | { pill: BrandColor; photo?: string };
+
+const manifest: Partial<Record<string, { src: string }>> = photoManifest;
 
 type SplitHeadlineProps = {
   text: string | HeadlinePart[];
@@ -30,7 +35,7 @@ type SplitHeadlineProps = {
 
 type Unit =
   | { kind: "word"; text: string; accent?: "serif" | "highlight"; color?: BrandColor }
-  | { kind: "pill"; color: BrandColor }
+  | { kind: "pill"; color: BrandColor; src?: string }
   | { kind: "break" };
 
 const STEP = 0.08; // matches wordRise's per-word stagger
@@ -45,7 +50,7 @@ function toUnits(text: string | HeadlinePart[]): Unit[] {
         for (const word of line.split(/\s+/).filter(Boolean)) units.push({ kind: "word", text: word });
       });
     } else if ("pill" in part) {
-      units.push({ kind: "pill", color: part.pill });
+      units.push({ kind: "pill", color: part.pill, src: part.photo ? manifest[part.photo]?.src : undefined });
     } else {
       // An accent stays one unit so a highlight reads as a single continuous mark.
       units.push({ kind: "word", text: part.text, accent: part.accent, color: part.color });
@@ -55,7 +60,7 @@ function toUnits(text: string | HeadlinePart[]): Unit[] {
 }
 
 function unitClass(unit: Exclude<Unit, { kind: "break" }>): string | undefined {
-  if (unit.kind === "pill") return "photo-ph inline-block h-[0.74em] w-[1.9em] rounded-full align-[0.02em]";
+  if (unit.kind === "pill") return "photo-ph relative inline-block h-[0.74em] w-[1.9em] overflow-hidden rounded-full align-[0.02em]";
   if (unit.accent === "serif") return cn("serif-accent inline-block", unit.color && textColor[unit.color]);
   if (unit.accent === "highlight") return "inline-block rounded-[0.12em] bg-sun px-[0.12em] text-ink";
   return "inline-block";
@@ -80,7 +85,8 @@ export function SplitHeadline({ text, as = "h2", className, trigger = "load", de
     const prev = units[i - 1];
     const needsSpace = i > 0 && prev.kind !== "break" && !(unit.kind === "word" && /^[.,!?;:]/.test(unit.text));
     const style = unit.kind === "pill" ? ({ "--c": cssColor(unit.color) } as CSSProperties) : undefined;
-    const content = unit.kind === "word" ? unit.text : null;
+    const content =
+      unit.kind === "word" ? unit.text : unit.src ? <Image src={unit.src} alt="" fill sizes="240px" priority className="object-cover" /> : null;
     const isSerif = unit.kind === "word" && unit.accent === "serif";
 
     children.push(

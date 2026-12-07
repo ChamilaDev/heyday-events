@@ -21,7 +21,7 @@ export function HomeHero() {
         <SplitHeadline
           as="h1"
           className="text-mega"
-          text={[line1, { pill: "tomato" }, `\n${line2}`, { text: accent, accent: "serif", color: "cobalt" }]}
+          text={[line1, { pill: "tomato", photo: "Saltwater main stage at dusk" }, `\n${line2}`, { text: accent, accent: "serif", color: "cobalt" }]}
         />
 
         {/* Positioned wrapper: Sticker's own `relative inline-block` would override these classes. */}

@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { motion, type Variants } from "motion/react";
 import type { BrandColor } from "@/content/site-content";
+import photoManifest from "@/content/photo-manifest.json";
 import { easeOutExpo, viewportOnce } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn, cssColor } from "@/lib/utils";
@@ -50,6 +51,9 @@ const settle: Variants = {
   show: { scale: 1, transition: { duration: 1.2, ease: easeOutExpo } },
 };
 
+type ManifestEntry = { src: string; alt: string; position?: string };
+const manifest: Partial<Record<string, ManifestEntry>> = photoManifest;
+
 /**
  * Photo frame. Without `src` it is a brand-colour placeholder (diagonal stripes + grain) with a caption chip;
  * with `src` the same frame holds a next/image, so swapping in real photography changes no layout.
@@ -70,6 +74,10 @@ export function Photo({
 }: PhotoProps) {
   const reduced = usePrefersReducedMotion();
   const r = radius[rounded];
+  // Stock stand-ins from `npm run photos` fill any slot without an explicit src, matched by caption.
+  const stock = src ? undefined : manifest[caption];
+  const imageSrc = src ?? stock?.src;
+  const imageAlt = alt ?? stock?.alt ?? caption;
   const animated = reveal && !reduced;
 
   const frameStyle = {
@@ -78,8 +86,8 @@ export function Photo({
     "--c": color === "shade" ? "color-mix(in srgb, var(--color-ink) 18%, transparent)" : cssColor(color),
   } as CSSProperties;
 
-  const inner = src ? (
-    <Image src={src} alt={alt ?? caption} fill sizes={sizes} priority={priority} className="object-cover" />
+  const inner = imageSrc ? (
+    <Image src={imageSrc} alt={imageAlt} fill sizes={sizes} priority={priority} className="object-cover" style={stock?.position ? { objectPosition: stock.position } : undefined} />
   ) : (
     <>
       <span className="photo-ph photo-grain absolute inset-0" role="img" aria-label={alt ?? `Placeholder: ${caption}`} />
